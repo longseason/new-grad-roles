@@ -57,6 +57,12 @@ div.bar{min-height:34px}.bar.off u i{background:#a9b7ab}.bar.win u i{background:
 .app label{font-size:13px;color:var(--soft)}.app input,.app select{color:var(--ink);font-weight:400}
 #add,#bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;border-top:1px solid var(--line);padding:16px 0 20px}
 #bk{grid-template-columns:minmax(0,1fr)}textarea{font:14px/1.4 ui-monospace,monospace;color:inherit;width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel)}
+.lnk{border:0;background:none;padding:0;min-height:0;border-radius:4px;font:inherit;color:inherit;text-align:start;white-space:normal;display:inline}.lnk:hover{text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:3px}
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);color:var(--ink)}dialog::backdrop{background:rgb(16 40 26/.55)}
+#gate>div{padding:22px clamp(18px,4vw,28px);display:grid;gap:14px}#gate h2{font-size:26px}#gate h3{margin:0;font-size:16px}
+.dest{background:var(--mist);border-radius:12px;padding:14px 16px}.dest strong{display:block;font-size:20px;line-height:1.3;overflow-wrap:anywhere}.dest strong span{font-weight:400;color:var(--soft)}.dest code{display:block;font-size:13px;margin-top:6px;color:var(--soft);max-height:5.2em;overflow:auto;overflow-wrap:anywhere}
+.verdict{border-radius:12px;padding:12px 16px;border:1px solid var(--line)}.verdict.care{background:#fff6d8;border-color:#e6cf85}
+#gate ul{margin:0;padding-inline-start:20px;display:grid;gap:5px;font-size:15px}#gate .chips{position:sticky;bottom:0;background:var(--panel);padding:12px 0 2px;border-top:1px solid var(--line)}
 .warn{color:var(--ink);font-weight:700}
 #toast{position:fixed;left:50%;translate:-50% 0;bottom:20px;background:#15301f;color:#f7faf3;padding:6px 8px 6px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:5}
 #toast button{border-color:currentColor;background:transparent}
@@ -99,6 +105,17 @@ footer{background:var(--mist);font-size:14px}footer p{max-width:75ch}
 <div id="list"></div><button id="more" style="margin-top:16px" hidden>Show 50 more</button>
 </section>
 <footer class="band"><p class="soft" style="margin-bottom:10px"><b>Your data is yours.</b> <span id="priv">Your settings, applications, notes and pay are saved only in this browser. There is no account, and nobody else, including whoever runs this site, can see them. Use Backup in the tracker to move them, or Erase my data on a shared computer.</span></p><p class="soft">Only well-known, established employers are listed, chosen from a hand-written list, with at most 12 roles each. Listings come from the public <a href="https://github.com/SimplifyJobs/New-Grad-Positions">SimplifyJobs</a>, <a href="https://github.com/vanshb03/New-Grad-2027">vanshb03</a> new grad lists, plus <a href="https://github.com/speedyapply/2027-SWE-College-Jobs">speedyapply</a>, which also supplies pay. Pay is one typical yearly figure per employer in the US, not the offer for a given posting, and most employers have none. Titles are filtered automatically, so confirm level, degree and sponsorship on the posting.</p></footer>
+<dialog id="gate" aria-labelledby="g-h"><div><h2 id="g-h">Check this link before you go</h2><p id="g-job"></p>
+<div class="dest"><span class="soft" style="font-size:14px">This opens</span><strong id="g-host"></strong><code id="g-url"></code></div>
+<div class="verdict" id="g-say"></div>
+<div style="display:grid;gap:8px"><h3>Stay safe when you apply</h3><ul>
+<li>Never pay to apply, train or get equipment. Real employers don't charge you.</li>
+<li>Don't give your Social Security number, bank details or ID scans on a first application. Those come after a written offer you have verified.</li>
+<li>Be wary of interviews held only over text or chat apps, and of offers made without a real interview.</li>
+<li>Never deposit a check and send part of the money on. It's a common job scam.</li>
+<li>Use a new password for each application site, never your email password.</li>
+<li>If anything feels off, close the page and find the job on the company's own careers site.</li></ul></div>
+<div class="chips"><button id="g-stay" autofocus>Stay here</button><a class="btn go" id="g-go" target="_blank" rel="noopener noreferrer">Continue to site</a><button id="g-copy">Copy link</button></div></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <script>
 {
@@ -174,12 +191,12 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
 $('otherart').innerHTML=motif(rnd(4242),520,130,13,['#2f8550','#439a62','#2a7848']);
 function row(j,why){
   const m=marks[j.id]?.status,l=j.locations||[],b=(s,t)=>`<button data-id="${esc(j.id)}" data-s="${s}" aria-pressed="${m===s}">${t}</button>`;
-  const href=/^https:\/\//.test(j.url)?j.url:'#',t=`${esc(j.title)} at ${esc(j.company)}`;
+  const t=`${esc(j.title)} at ${esc(j.company)}`;
   const extra=j.sponsorship&&j.sponsorship!=='Other'?' · '+esc(j.sponsorship):'',deg=j.degrees?.length&&!j.degrees.includes("Bachelor's")&&j.degrees.some(d=>DEG.includes(d))?' · '+esc(j.degrees.join(' or ')):'';
   const v=[...j.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-  return `<article class="row${why&&tracked(marks[j.id])?' done':''}"><svg class="moss" viewBox="0 0 96 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#moss${v%MOSS}"${v>>8&1?' transform="translate(96 0) scale(-1 1)"':''}/></svg><div><h3><a href="${esc(href)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3><p><b>${esc(j.company)}</b> <span class="soft">· ${esc(j.track)}${j.pay?' · about '+k$(j.pay):''}${deg}${extra}</span></p>${why?`<p class="why">${esc(why[0].toUpperCase()+why.slice(1))}</p>`:''}</div>
+  return `<article class="row${why&&tracked(marks[j.id])?' done':''}"><svg class="moss" viewBox="0 0 96 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#moss${v%MOSS}"${v>>8&1?' transform="translate(96 0) scale(-1 1)"':''}/></svg><div><h3><button class="lnk" data-open="${esc(j.id)}">${esc(j.title)}</button></h3><p><b>${esc(j.company)}</b> <span class="soft">· ${esc(j.track)}${j.pay?' · about '+k$(j.pay):''}${deg}${extra}</span></p>${why?`<p class="why">${esc(why[0].toUpperCase()+why.slice(1))}</p>`:''}</div>
 <p class="soft">${esc(l.slice(0,2).join('; ')||'Location not listed')}${l.length>2?` and ${l.length-2} more`:''}<br>${ago(j)}</p>
-<div class="acts"><a class="btn${why?' go':''}" href="${esc(href)}" target="_blank" rel="noopener" aria-label="Open ${t}">Open</a>${b('saved',m==='saved'?'Saved':'Save')}${tracked(marks[j.id])&&m!=='applied'?`<a class="btn" href="#tracker">${SN[m]}</a>`:b('applied','Applied')}${b('hidden',m==='hidden'?'Hidden':'Hide')}</div></article>`;
+<div class="acts"><button class="btn${why?' go':''}" data-open="${esc(j.id)}" aria-haspopup="dialog" aria-label="Open ${t}">Open</button>${b('saved',m==='saved'?'Saved':'Save')}${tracked(marks[j.id])&&m!=='applied'?`<a class="btn" href="#tracker">${SN[m]}</a>`:b('applied','Applied')}${b('hidden',m==='hidden'?'Hidden':'Hide')}</div></article>`;
 }
 function draw(){
   const ids=dayLog[today()]?.ids||[],r=ids.map(jobOf).filter(Boolean),done=ids.filter(id=>tracked(marks[id])).length,wait=jobs.length&&!dbDone&&!r.length;
@@ -205,7 +222,7 @@ function track(){
   const rows=all.filter(([,m])=>!stage||m.status===stage).sort((a,b)=>(b[1].applied||b[1].at)-(a[1].applied||a[1].at));
   const day=t=>new Date(t).toLocaleDateString([],{month:'short',day:'numeric'});
   $('apps').innerHTML=rows.map(([id,m])=>{const j=m.job,e=esc(id),p=payOf(id,m),quiet=Math.floor((Date.now()-m.at)/864e5),live=/applied|progress|interviewing/.test(m.status),name=esc(j.title+' at '+j.company);
-    return `<article class="app" data-id="${e}"><div><h3>${/^https:\/\//.test(j.url||'')?`<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>`:esc(j.title)}</h3><p><b>${esc(j.company)}</b> <span class="soft">· applied ${day(m.applied||m.at)}${live&&quiet>=21?` · no update in ${quiet} days`:''}</span></p></div>
+    return `<article class="app" data-id="${e}"><div><h3>${/^https:\/\//.test(j.url||'')?`<button class="lnk" data-open="${e}">${esc(j.title)}</button>`:esc(j.title)}</h3><p><b>${esc(j.company)}</b> <span class="soft">· applied ${day(m.applied||m.at)}${live&&quiet>=21?` · no update in ${quiet} days`:''}</span></p></div>
 <label for="s-${e}">Stage<select id="s-${e}" data-f="status" aria-label="Stage for ${name}">${ST.map(([s,t])=>`<option value="${s}"${m.status===s?' selected':''}>${t}</option>`).join('')}</select></label>
 <label for="p-${e}">${m.pay==null&&p?'Typical pay':'Yearly pay'}<input id="p-${e}" data-f="pay" aria-label="Yearly pay for ${name}" value="${p?k$(p):''}" placeholder="Add pay" autocomplete="off"></label>
 <label for="n-${e}">Notes<input id="n-${e}" data-f="note" aria-label="Notes for ${name}" value="${esc(m.note||'')}" placeholder="Recruiter, next date" autocomplete="off"></label>
@@ -276,6 +293,38 @@ $('add').onsubmit=e=>{e.preventDefault();const v=k=>$('a-'+k).value.trim(),p=v('
   $('add').reset();ls.set('ng-draft',null);flip($('addb'),$('add'));stage='';mark('m'+t,m);say(`${m.job.company} added`,()=>mark('m'+t,null))};
 $('bkb').onclick=()=>{flip($('bkb'),$('bk'));$('b-text').value=JSON.stringify({marks,prefs,days:dayLog})};
 $('b-copy').onclick=async()=>{const t=JSON.stringify({marks,prefs,days:dayLog});$('b-text').value=t;try{await navigator.clipboard.writeText(t);say('Backup copied')}catch{$('b-text').select();say('Press Ctrl or Cmd and C to copy')}};
+// Link check: every job link goes through this panel.
+const ATS=new Set('myworkdayjobs.com myworkdaysite.com greenhouse.io lever.co ashbyhq.com icims.com oraclecloud.com eightfold.ai avature.net smartrecruiters.com pinpointhq.com careerpuck.com jobvite.com workable.com successfactors.com ultipro.com taleo.net'.split(' '));
+// Employer sites whose address differs from the company name, with the employers they belong to.
+const OWN={'metacareers.com':['meta'],'lifeattiktok.com':['tiktok'],'bytedance.com':['bytedance','tiktok'],'gs.com':['goldmansachs'],'ea.com':['electronicarts'],'jhuapl.edu':['johnshopkinsapl','johnshopkinsappliedphysicslaboratory'],'x.company':['xdevelopment'],'wolve.com':['wolverinetrading'],'seagatecareers.com':['seagatetechnology'],'c3.ai':['c3ai'],'keysight.com':['keysighttechnologies'],'l3harris.com':['l3harristechnologies'],'supermicro.com':['supermicrocomputer'],'zurich.com':['zurichinsurance']};
+const SHORT=new Set('vansh.nyc bit.ly tinyurl.com t.co lnkd.in goo.gl ow.ly rebrand.ly'.split(' '));
+function inspect(url,company){
+  let u;try{u=new URL(url)}catch{return null}
+  if(u.protocol!=='https:'||u.username||u.password)return null; // name@host links disguise where they go
+  const p=u.hostname.split('.'),n=p.length>2&&/^(co|com|org|ac|gov)$/.test(p.at(-2))&&p.at(-1).length===2?3:2,site=p.slice(-n).join('.'),sub=p.slice(0,-n).join('.');
+  const co=company.toLowerCase().replace(/[^a-z0-9]/g,''),kind=/xn--/.test(u.hostname)||/^[\d.]+$|^\[/.test(u.hostname)||p.length<2?'odd':SHORT.has(site)?'short':ATS.has(site)?'ats':OWN[site]?.includes(co)||co.length>1&&site.split('.')[0]===co?'own':'new';
+  return{href:u.href,site,sub,kind};
+}
+const SAY={
+  own:c=>['',`This looks like ${c}'s own site.`,'Still check the spelling in the address bar once it opens.'],
+  ats:(c,s)=>['',`${s} is a hiring system many companies use.`,`Check that the page that opens is for ${c}, since any company can post there.`],
+  short:(c,s)=>['care','This is a forwarding link, so the final address is hidden.',`It should end up on ${c}'s site or a hiring system. Check the address bar before you type anything. If it isn't, close the page.`],
+  new:(c,s)=>['care',`We don't recognize ${s}.`,`It may be fine, but we can't tell whether it belongs to ${c}. Confirm it on the company's own careers page first.`],
+  odd:()=>['care','This address looks unusual.','It uses a form often seen in fake links. Find the job on the company\'s own careers page instead.']};
+function gate(id){
+  const j=jobOf(id);if(!j)return;const r=inspect(j.url,j.company);
+  if(!r)return say('That link is not a safe web address, so it was not opened');
+  const[cls,head,body]=SAY[r.kind](j.company,r.site);
+  $('g-job').textContent=`${j.title} at ${j.company}`;
+  $('g-host').innerHTML=(r.sub?`<span>${esc(r.sub)}.</span>`:'')+esc(r.site);$('g-url').textContent=r.href;
+  $('g-say').className='verdict '+cls;$('g-say').innerHTML=`<b>${esc(head)}</b> ${esc(body)}`;
+  $('g-go').href=r.href;$('gate').showModal();$('gate').scrollTop=0;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)gate(b.dataset.open)});
+$('gate').addEventListener('click',e=>{if(e.target===$('gate'))$('gate').close()});
+$('gate').addEventListener('close',()=>$('g-go').removeAttribute('href'));
+$('g-stay').onclick=()=>$('gate').close();$('g-go').onclick=()=>setTimeout(()=>$('gate').close(),50);
+$('g-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('g-url').textContent);$('g-copy').textContent='Copied'}catch{$('g-copy').textContent='Copy failed'}setTimeout(()=>$('g-copy').textContent='Copy link',2000)};
 let armed=0;$('b-wipe').onclick=()=>{
   if(Date.now()-armed>5000){armed=Date.now();$('b-wipe').textContent='Press again to erase all';setTimeout(()=>$('b-wipe').textContent='Erase my data',5000);return}
   armed=0;$('b-wipe').textContent='Erase my data';
