@@ -24,21 +24,15 @@ jobs:
         run: python3 pull.py jobs.json
       - name: Check whether GitHub Pages is on
         id: pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          on=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
-          echo "on=$on" >> "$GITHUB_OUTPUT"
-          [ "$on" = true ] || echo "::notice::GitHub Pages is off, so nothing was deployed. Turn it on in Settings, Pages."
+        continue-on-error: true   # Pages off: still pull, just skip the deploy
+        uses: actions/configure-pages@v5
       - name: Collect the site
-        if: steps.pages.outputs.on == 'true'
+        if: steps.pages.outcome == 'success'
         run: mkdir site && cp index.html jobs.json site/
-      - uses: actions/configure-pages@v5
-        if: steps.pages.outputs.on == 'true'
       - uses: actions/upload-pages-artifact@v3
-        if: steps.pages.outputs.on == 'true'
+        if: steps.pages.outcome == 'success'
         with:
           path: site
       - id: deploy
-        if: steps.pages.outputs.on == 'true'
+        if: steps.pages.outcome == 'success'
         uses: actions/deploy-pages@v4
