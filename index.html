@@ -23,7 +23,8 @@ header{position:relative;background:var(--mist);min-height:clamp(270px,29vw,350p
 #stalk i{height:20px;border-radius:5px/9px;background:var(--mist);border:1px solid var(--line);position:relative}
 #stalk i.on{background:linear-gradient(var(--near),var(--fill));border-color:var(--fill)}
 #stalk i.on:nth-child(4n+2)::after{content:"";position:absolute;left:50%;bottom:85%;width:18px;height:8px;background:var(--leaf);border-radius:0 100% 0 100%;rotate:-28deg;transform-origin:0 100%}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px) auto;gap:6px 24px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px) auto;gap:6px 24px;align-items:center;padding:14px 104px 14px 16px;margin-inline:-16px;border-top:1px solid var(--line);background:linear-gradient(90deg,#fff 25%,#dceed5)}
+.row>*{position:relative}.row>.moss{position:absolute;right:0;top:0;width:96px;height:100%;overflow:visible}
 .row.done h3,.row.done p{opacity:.62}
 .row h3{margin:0;font-size:18px;line-height:1.3;font-weight:700}.row h3 a{text-decoration:none}.row h3 a:hover{text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:3px}
 .row p{font-size:15px}.row p b{font-weight:600}.row .why{font-size:14px;color:var(--hot);font-weight:500}
@@ -41,8 +42,10 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:700;paddi
 #prefs{border-top:1px solid var(--line);padding:18px 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .empty{padding:28px 0;border-top:1px solid var(--line);color:var(--soft)}
-nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-weight:600;color:var(--hot);text-underline-offset:4px;padding:6px 0}
-html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav{display:flex;gap:6px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
+nav a{font-weight:600;text-decoration:none;padding:8px 18px;min-height:44px;display:flex;align-items:center;border-radius:10px}nav a:hover{background:var(--mist)}nav a[aria-current]{background:var(--fill);color:#fff}
+#other{position:relative;overflow:hidden;background:var(--fill);color:#fff;padding-block:clamp(26px,3.4vw,42px)}#other>div{position:relative}#other p{color:#dcefdc}
+#other svg{position:absolute;right:0;top:0;height:100%;width:min(46%,520px);overflow:visible}
 .over{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);margin:18px 0 26px}
 .over h3{margin:0 0 8px;font-size:17px}
 .bar{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:44px;padding:0 8px;margin:0 -8px;border:1px solid transparent;background:transparent;font-weight:500;text-align:start}
@@ -59,13 +62,13 @@ div.bar{min-height:34px}.bar.off u i{background:#a9b7ab}.bar.win u i{background:
 #toast button{border-color:currentColor;background:transparent}
 footer{background:var(--mist);font-size:14px}footer p{max-width:75ch}
 @media(max-width:960px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.app{grid-template-columns:repeat(2,minmax(0,1fr))}.app>div{grid-column:1/-1}#add{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.row{padding-right:16px}.row>div:not(.acts),.row>p{padding-right:76px}.row>.moss{width:84px}.app{grid-template-columns:repeat(2,minmax(0,1fr))}.app>div{grid-column:1/-1}#add{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.over{grid-template-columns:minmax(0,1fr)}#prefs{grid-template-columns:minmax(0,1fr)}.figs{gap:22px}header{align-content:end;min-height:400px;padding-top:150px}#stalk{gap:2px}}
 </style></head><body>
 <header class="band"><svg id="grove" aria-hidden="true"></svg><div class="top">
 <div><h1>New grad CS roles</h1><p id="fresh" class="soft" style="margin-top:8px">Loading today's roles…</p></div>
-<div class="figs" id="figs"></div><nav><a href="#today">Today's 20</a><a href="#tracker">Tracker</a><a href="#more-roles">More roles</a></nav></div></header>
-<section class="band rec" id="today" aria-labelledby="rh"><div class="head"><div><h2 id="rh">Today's 20 to apply to</h2><p id="recnote" class="soft"></p></div>
+<div class="figs" id="figs"></div><nav aria-label="Pages"><a href="#jobs" data-go="jobs">Jobs</a><a href="#tracker" data-go="tracker">Tracker</a></nav></div></header>
+<section class="band rec" id="today" data-view="jobs" aria-labelledby="rh"><div class="head"><div><h2 id="rh">Today's 20 to apply to</h2><p id="recnote" class="soft"></p></div>
 <button id="toggle" aria-expanded="false" aria-controls="prefs">Match settings</button></div>
 <div id="stalk" aria-hidden="true"></div><p id="prog" style="font-weight:600;margin-bottom:16px" aria-live="polite"></p>
 <div id="prefs" hidden>
@@ -76,13 +79,14 @@ footer{background:var(--mist);font-size:14px}footer p{max-width:75ch}
 <label for="p-cities">Favorite cities or states, separated by commas<input id="p-cities" placeholder="NYC, Seattle, TX" autocomplete="off"></label>
 <label for="p-words">Favorite companies or keywords, separated by commas<input id="p-words" placeholder="Stripe, backend, robotics" autocomplete="off"></label>
 </div><div id="rec"></div></section>
-<section class="band" id="tracker" aria-labelledby="th"><div class="head"><div><h2 id="th">Your applications</h2><p class="soft" id="tnote"></p></div>
+<section class="band" id="tracker-view" data-view="tracker" hidden aria-labelledby="th"><div class="head"><div><h2 id="th">Your applications</h2><p class="soft" id="tnote"></p></div>
 <div class="tabs"><button id="addb" aria-expanded="false" aria-controls="add">Add one</button><button id="bkb" aria-expanded="false" aria-controls="bk">Backup</button></div></div>
 <form id="add" hidden><label for="a-company">Company<input id="a-company" required autocomplete="off"></label><label for="a-title">Role<input id="a-title" required autocomplete="off"></label><label for="a-url">Link (optional)<input id="a-url" type="url" placeholder="https://"></label>
 <label for="a-pay">Yearly pay (optional)<input id="a-pay" placeholder="$120k" autocomplete="off"></label><label for="a-stage">Stage<select id="a-stage"></select></label><button class="btn go">Add application</button></form>
-<div id="bk" hidden><label for="b-text">This is everything you have saved. Copy it somewhere safe, or paste a backup here to restore it.<textarea id="b-text" spellcheck="false"></textarea></label><div class="chips"><button id="b-copy">Copy backup</button><button id="b-load">Restore from text</button></div></div>
+<div id="bk" hidden><label for="b-text">This is everything you have saved. Copy it somewhere safe, or paste a backup here to restore it.<textarea id="b-text" spellcheck="false"></textarea></label><div class="chips"><button id="b-copy">Copy backup</button><button id="b-load">Restore from text</button><button id="b-wipe">Erase my data</button></div></div>
 <div class="over" id="over"></div><div id="apps"></div></section>
-<section class="band rec" id="more-roles" aria-labelledby="ah"><div class="head"><h2 id="ah">More big-company roles</h2>
+<div class="band" id="other" data-view="jobs"><svg id="otherart" viewBox="0 0 520 130" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg><div><h2 id="ah">Other jobs to look at</h2><p>More openings at big employers, outside today's 20.</p></div></div>
+<section class="band rec" id="more-roles" data-view="jobs" aria-labelledby="ah" style="border-top:0"><div class="head" style="justify-content:flex-end">
 <div class="tabs" id="tabs"></div></div>
 <div class="tools" id="tools">
 <label for="q">Search<input id="q" type="search" placeholder="Company, title or city"></label>
@@ -94,7 +98,7 @@ footer{background:var(--mist);font-size:14px}footer p{max-width:75ch}
 <p id="count" class="soft" style="margin-bottom:10px" aria-live="polite"></p>
 <div id="list"></div><button id="more" style="margin-top:16px" hidden>Show 50 more</button>
 </section>
-<footer class="band"><p class="soft">Only well-known, established employers are listed, chosen from a hand-written list, with at most 12 roles each. Listings come from the public <a href="https://github.com/SimplifyJobs/New-Grad-Positions">SimplifyJobs</a>, <a href="https://github.com/vanshb03/New-Grad-2027">vanshb03</a> new grad lists, plus <a href="https://github.com/speedyapply/2027-SWE-College-Jobs">speedyapply</a>, which also supplies pay. Pay is one typical yearly figure per employer in the US, not the offer for a given posting, and most employers have none. Titles are filtered automatically, so confirm level, degree and sponsorship on the posting.</p></footer>
+<footer class="band"><p class="soft" style="margin-bottom:10px"><b>Your data is yours.</b> <span id="priv">Your settings, applications, notes and pay are saved only in this browser. There is no account, and nobody else, including whoever runs this site, can see them. Use Backup in the tracker to move them, or Erase my data on a shared computer.</span></p><p class="soft">Only well-known, established employers are listed, chosen from a hand-written list, with at most 12 roles each. Listings come from the public <a href="https://github.com/SimplifyJobs/New-Grad-Positions">SimplifyJobs</a>, <a href="https://github.com/vanshb03/New-Grad-2027">vanshb03</a> new grad lists, plus <a href="https://github.com/speedyapply/2027-SWE-College-Jobs">speedyapply</a>, which also supplies pay. Pay is one typical yearly figure per employer in the US, not the offer for a given posting, and most employers have none. Titles are filtered automatically, so confirm level, degree and sponsorship on the posting.</p></footer>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <script>
 {
@@ -103,7 +107,8 @@ const TR=['Software','AI and ML','Data','Security','Embedded','Quant'],CO=['US',
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const ST=[['applied','Applied'],['progress','In progress'],['interviewing','Interviewing'],['accepted','Accepted'],['rejected','Rejected'],['ghosted','Ghosted']],SN=Object.fromEntries(ST);
 const tracked=m=>!!m&&m.status in SN;
-let prefs={tracks:['Software','AI and ML'],countries:['US','Remote'],degree:"Bachelor's",visa:false,cities:'',words:'',...ls.get('ng-prefs',{})};
+const DEF={tracks:['Software','AI and ML'],countries:['US','Remote'],degree:"Bachelor's",visa:false,cities:'',words:''};
+let prefs={...structuredClone(DEF),...ls.get('ng-prefs',{})};
 let marks=ls.get('ng-marks',{}),jobs=[],meta={},tab='open',shown=50,db=null,dbDone=false,last=null,now=Date.now()/1e3;
 const GOAL=20,TOP=14; // daily set: 20 roles, about 14 of them from the biggest names
 let stage='';
@@ -149,11 +154,30 @@ function ensureDay(fresh){
   if(ids.join()!==old.join())saveDay(ids);
 }
 const jobOf=id=>jobs.find(j=>j.id===id)||(marks[id]?.job?{...marks[id].job,id,gone:1}:null);
+const leaf=(x,y,l,a,c)=>`<path d="M0 0Q${l*.45} ${-l*.17} ${l} 0Q${l*.45} ${l*.13} 0 0" transform="translate(${x} ${y}) rotate(${a})" fill="${c}"/>`;
+// Ten little bamboo motifs; each job always gets the same one, sometimes mirrored.
+const MOSS=10,rnd=sd=>()=>(sd=sd*16807%2147483647)/2147483647;
+function motif(R,W,H,n,cs){
+  let o='';
+  for(let i=0;i<n;i++){
+    const c=cs[i%cs.length],x=W*(i+.25+R()*.5)/n,w=5+R()*6,seg=24+R()*16,top=R()<.35?H*(.15+R()*.3):-10;
+    o+=`<g transform="rotate(${(R()-.5)*12} ${x} ${H})">`;
+    for(let y=H+10-R()*12;y>top;y-=seg){
+      o+=`<rect x="${x-w/2}" y="${y-seg+1}" width="${w}" height="${seg-2}" rx="1.6" fill="${c}"/>`;
+      if(R()<.5){const d=R()<.5?-1:1;for(const t of[-28,2,30])if(R()<.85)o+=leaf(x+d*w/2,y-seg,(15+R()*12),(d>0?0:180)+t*d,c)}
+    }
+    o+='</g>';
+  }
+  return o;
+}
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Array.from({length:MOSS},(_,i)=>`<symbol id="moss${i}" viewBox="0 0 96 120" overflow="visible">${motif(rnd(911+i*7919),96,120,2+i%3,['#a9d0a0','#7fb582','#c3dfba'])}</symbol>`).join('')}</svg>`);
+$('otherart').innerHTML=motif(rnd(4242),520,130,13,['#2f8550','#439a62','#2a7848']);
 function row(j,why){
   const m=marks[j.id]?.status,l=j.locations||[],b=(s,t)=>`<button data-id="${esc(j.id)}" data-s="${s}" aria-pressed="${m===s}">${t}</button>`;
   const href=/^https:\/\//.test(j.url)?j.url:'#',t=`${esc(j.title)} at ${esc(j.company)}`;
   const extra=j.sponsorship&&j.sponsorship!=='Other'?' · '+esc(j.sponsorship):'',deg=j.degrees?.length&&!j.degrees.includes("Bachelor's")&&j.degrees.some(d=>DEG.includes(d))?' · '+esc(j.degrees.join(' or ')):'';
-  return `<article class="row${why&&tracked(marks[j.id])?' done':''}"><div><h3><a href="${esc(href)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3><p><b>${esc(j.company)}</b> <span class="soft">· ${esc(j.track)}${j.pay?' · about '+k$(j.pay):''}${deg}${extra}</span></p>${why?`<p class="why">${esc(why[0].toUpperCase()+why.slice(1))}</p>`:''}</div>
+  const v=[...j.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+  return `<article class="row${why&&tracked(marks[j.id])?' done':''}"><svg class="moss" viewBox="0 0 96 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#moss${v%MOSS}"${v>>8&1?' transform="translate(96 0) scale(-1 1)"':''}/></svg><div><h3><a href="${esc(href)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3><p><b>${esc(j.company)}</b> <span class="soft">· ${esc(j.track)}${j.pay?' · about '+k$(j.pay):''}${deg}${extra}</span></p>${why?`<p class="why">${esc(why[0].toUpperCase()+why.slice(1))}</p>`:''}</div>
 <p class="soft">${esc(l.slice(0,2).join('; ')||'Location not listed')}${l.length>2?` and ${l.length-2} more`:''}<br>${ago(j)}</p>
 <div class="acts"><a class="btn${why?' go':''}" href="${esc(href)}" target="_blank" rel="noopener" aria-label="Open ${t}">Open</a>${b('saved',m==='saved'?'Saved':'Save')}${tracked(marks[j.id])&&m!=='applied'?`<a class="btn" href="#tracker">${SN[m]}</a>`:b('applied','Applied')}${b('hidden',m==='hidden'?'Hidden':'Hide')}</div></article>`;
 }
@@ -236,6 +260,12 @@ let nt;$('apps').addEventListener('input',e=>{if(e.target.dataset.f!=='note')ret
 $('apps').addEventListener('focusout',()=>setTimeout(()=>stale&&track()));
 $('apps').addEventListener('click',e=>{const id=e.target.closest('[data-del]')?.dataset.del,old=marks[id];if(old){mark(id,null);say(`${old.job.company} removed`,()=>mark(id,old))}});
 $('over').onclick=e=>{const b=e.target.closest('[data-stage]');if(b){const s=b.dataset.stage;stage=stage===s?'':s;track();$('over').querySelector(`[data-stage=${s}]`).focus()}};
+function route(){
+  const v=/^#tracker/.test(location.hash)?'tracker':'jobs';
+  for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;
+  for(const a of document.querySelectorAll('nav a'))a.dataset.go===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 const flip=(b,p)=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)};
 $('a-stage').innerHTML=ST.map(([s,t])=>`<option value="${s}">${t}</option>`).join('');
 const A=['company','title','url','pay','stage'],draft=ls.get('ng-draft',null);if(draft){for(const k of A)if(draft[k])$('a-'+k).value=draft[k];flip($('addb'),$('add'))}
@@ -246,6 +276,12 @@ $('add').onsubmit=e=>{e.preventDefault();const v=k=>$('a-'+k).value.trim(),p=v('
   $('add').reset();ls.set('ng-draft',null);flip($('addb'),$('add'));stage='';mark('m'+t,m);say(`${m.job.company} added`,()=>mark('m'+t,null))};
 $('bkb').onclick=()=>{flip($('bkb'),$('bk'));$('b-text').value=JSON.stringify({marks,prefs,days:dayLog})};
 $('b-copy').onclick=async()=>{const t=JSON.stringify({marks,prefs,days:dayLog});$('b-text').value=t;try{await navigator.clipboard.writeText(t);say('Backup copied')}catch{$('b-text').select();say('Press Ctrl or Cmd and C to copy')}};
+let armed=0;$('b-wipe').onclick=()=>{
+  if(Date.now()-armed>5000){armed=Date.now();$('b-wipe').textContent='Press again to erase all';setTimeout(()=>$('b-wipe').textContent='Erase my data',5000);return}
+  armed=0;$('b-wipe').textContent='Erase my data';
+  for(const id in marks)push('marks/'+id);for(const d in dayLog)push('days/'+d);push('prefs/me');
+  marks={};dayLog={};prefs=structuredClone(DEF);for(const k of['marks','days','prefs','draft','filters'])try{localStorage.removeItem('ng-'+k)}catch{}
+  $('b-text').value='';chips();ensureDay();draw();say('Your applications, notes, pay and settings are erased')};
 $('b-load').onclick=()=>{let d;try{d=JSON.parse($('b-text').value)}catch{}
   const good=d&&typeof d.marks==='object'&&d.marks&&Object.entries(d.marks).every(([id,m])=>/^[\w-]{1,80}$/.test(id)&&m&&typeof m.status==='string'&&typeof m.job?.company==='string'&&typeof m.job.title==='string');
   if(!good)return say('That text is not a complete backup');
@@ -275,13 +311,13 @@ setTimeout(settle,dayLog[today()]?0:6000); // no saved set yet: give the databas
   const mine=dayLog[today()];for(const x of d.docs)dayLog[x.id]=x.data();
   if(mine&&dayLog[today()]===mine)push('days/'+today(),mine);
   ls.set('ng-prefs',prefs);ls.set('ng-marks',marks);ls.set('ng-days',dayLog);chips();dbDone=true;ensureDay();draw();
+  $('priv').textContent='Your settings, applications, notes and pay are saved in private storage that only the owner of this page can read.';
   db.collection('marks').onSnapshot(s=>{if(s.metadata?.fromCache)return;marks=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));ls.set('ng-marks',marks);draw()},()=>{});
 }catch{settle()}})();
 let dayShown=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==dayShown){dayShown=today();now=Date.now()/1e3;ensureDay();draw()}});
 // Bamboo grove: three depths of jointed stalks, paler with distance, thinning out toward the title.
 function grove(){
   const g=$('grove'),W=g.clientWidth,H=g.clientHeight,small=W<620;let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
-  const leaf=(x,y,l,a,c)=>`<path d="M0 0Q${l*.45} ${-l*.17} ${l} 0Q${l*.45} ${l*.13} 0 0" transform="translate(${x} ${y}) rotate(${a})" fill="${c}"/>`;
   let o=`<circle cx="${W*(small?.76:.7)}" cy="${small?70:H*.34}" r="${small?44:H*.2}" fill="var(--sun)" opacity="${small?.8:.9}"/>`;
   const start=small?0:Math.min(W*.63,Math.max(W*.62,640));
   [['var(--far)',9,.0,small?9:17],['var(--mid)',14,.04,small?5:9],['var(--near)',22,.1,small?3:6]].forEach(([c,w,off,n],k)=>{
