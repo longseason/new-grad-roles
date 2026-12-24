@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New grad CS roles</title>
+<meta name="claude:search" content="A job board and application tracker for new grad computer science roles at well-known employers, refreshed once a day from public listings. It deals a rotating set of 20 roles a day, then tracks each application from applied through interviewing to accepted, rejected or ghosted, with typical pay in an overview. Pale white and green with a bamboo grove. Also called a job search dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@700;900&display=swap">
+<style>
+:root{color-scheme:only light;--bg:#f7faf3;--ink:#15301f;--soft:#4d6655;--panel:#fff;--line:#d3e2cf;--hot:#23713f;--fill:#23713f;--mist:#ecf5e7;
+--far:#d3e6cc;--mid:#a5cc9c;--near:#5d9f62;--node:#3a7a47;--leaf:#3f8a50;--sun:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(16px,calc((100vw - 1240px)/2),4vw)}
+h1,h2,.figs b{font-family:"Zen Maru Gothic",Figtree,system-ui,sans-serif;font-weight:900}
+h1{font-size:clamp(34px,4.8vw,52px);line-height:1.08;margin:0}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0}
+p{margin:0}.soft{color:var(--soft)}a{color:inherit}
+header{position:relative;background:var(--mist);min-height:clamp(270px,29vw,350px);display:grid;align-content:center;overflow:hidden}
+#grove{position:absolute;inset:0;width:100%;height:100%}
+.top{position:relative;display:grid;gap:22px;max-width:600px}
+.figs{display:flex;gap:30px}.figs div{font-size:14px;color:var(--soft)}.figs b{display:block;font-size:30px;line-height:1.15;color:var(--ink)}
+.rec{background:var(--panel);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin-bottom:12px}
+#stalk{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:18px 0 6px}
+#stalk i{height:20px;border-radius:5px/9px;background:var(--mist);border:1px solid var(--line);position:relative}
+#stalk i.on{background:linear-gradient(var(--near),var(--fill));border-color:var(--fill)}
+#stalk i.on:nth-child(4n+2)::after{content:"";position:absolute;left:50%;bottom:85%;width:18px;height:8px;background:var(--leaf);border-radius:0 100% 0 100%;rotate:-28deg;transform-origin:0 100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px) auto;gap:6px 24px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row.done h3,.row.done p{opacity:.62}
+.row h3{margin:0;font-size:18px;line-height:1.3;font-weight:700}.row h3 a{text-decoration:none}.row h3 a:hover{text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:3px}
+.row p{font-size:15px}.row p b{font-weight:600}.row .why{font-size:14px;color:var(--hot);font-weight:500}
+.acts{display:flex;gap:6px}
+button,.btn,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:44px;padding:0 13px}
+button,.btn{cursor:pointer;font-size:15px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--hot)}button[aria-pressed=true]{background:var(--mist);color:var(--hot);border-color:var(--hot)}
+.btn.go{background:var(--fill);border-color:var(--fill);color:#fff}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select{width:100%}
+.tools{display:grid;grid-template-columns:minmax(0,1.8fr) repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+#prefs{border-top:1px solid var(--line);padding:18px 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:28px 0;border-top:1px solid var(--line);color:var(--soft)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-weight:600;color:var(--hot);text-underline-offset:4px;padding:6px 0}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.over{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);margin:18px 0 26px}
+.over h3{margin:0 0 8px;font-size:17px}
+.bar{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:44px;padding:0 8px;margin:0 -8px;border:1px solid transparent;background:transparent;font-weight:500;text-align:start}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis}.bar u{display:block;height:14px;border-radius:5px/7px;background:var(--mist)}.bar u i{display:block;height:100%;border-radius:inherit;background:var(--near)}.bar b{min-width:3ch;text-align:end}
+div.bar{min-height:34px}.bar.off u i{background:#a9b7ab}.bar.win u i{background:var(--fill)}
+.pay{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:10px}
+.app{display:grid;grid-template-columns:minmax(0,1.5fr) 150px 120px minmax(0,1fr) auto;gap:8px 14px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}
+.app h3{margin:0;font-size:17px;line-height:1.3}.app h3 a{text-decoration:none}.app h3 a:hover{text-decoration:underline}.app p{font-size:14px}.app>div{align-self:center}
+.app label{font-size:13px;color:var(--soft)}.app input,.app select{color:var(--ink);font-weight:400}
+#add,#bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;border-top:1px solid var(--line);padding:16px 0 20px}
+#bk{grid-template-columns:minmax(0,1fr)}textarea{font:14px/1.4 ui-monospace,monospace;color:inherit;width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel)}
+.warn{color:var(--ink);font-weight:700}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:20px;background:#15301f;color:#f7faf3;padding:6px 8px 6px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:5}
+#toast button{border-color:currentColor;background:transparent}
+footer{background:var(--mist);font-size:14px}footer p{max-width:75ch}
+@media(max-width:960px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.app{grid-template-columns:repeat(2,minmax(0,1fr))}.app>div{grid-column:1/-1}#add{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.over{grid-template-columns:minmax(0,1fr)}#prefs{grid-template-columns:minmax(0,1fr)}.figs{gap:22px}header{align-content:end;min-height:400px;padding-top:150px}#stalk{gap:2px}}
+</style></head><body>
+<header class="band"><svg id="grove" aria-hidden="true"></svg><div class="top">
+<div><h1>New grad CS roles</h1><p id="fresh" class="soft" style="margin-top:8px">Loading today's roles…</p></div>
+<div class="figs" id="figs"></div><nav><a href="#today">Today's 20</a><a href="#tracker">Tracker</a><a href="#more-roles">More roles</a></nav></div></header>
+<section class="band rec" id="today" aria-labelledby="rh"><div class="head"><div><h2 id="rh">Today's 20 to apply to</h2><p id="recnote" class="soft"></p></div>
+<button id="toggle" aria-expanded="false" aria-controls="prefs">Match settings</button></div>
+<div id="stalk" aria-hidden="true"></div><p id="prog" style="font-weight:600;margin-bottom:16px" aria-live="polite"></p>
+<div id="prefs" hidden>
+<fieldset><legend>Role types</legend><div class="chips" id="p-tracks"></div></fieldset>
+<fieldset><legend>Where you can work</legend><div class="chips" id="p-countries"></div></fieldset>
+<fieldset><legend>Your highest degree by graduation</legend><div class="chips" id="p-degree"></div></fieldset>
+<fieldset><legend>Work authorization</legend><div class="chips" id="p-visa"></div></fieldset>
+<label for="p-cities">Favorite cities or states, separated by commas<input id="p-cities" placeholder="NYC, Seattle, TX" autocomplete="off"></label>
+<label for="p-words">Favorite companies or keywords, separated by commas<input id="p-words" placeholder="Stripe, backend, robotics" autocomplete="off"></label>
+</div><div id="rec"></div></section>
+<section class="band" id="tracker" aria-labelledby="th"><div class="head"><div><h2 id="th">Your applications</h2><p class="soft" id="tnote"></p></div>
+<div class="tabs"><button id="addb" aria-expanded="false" aria-controls="add">Add one</button><button id="bkb" aria-expanded="false" aria-controls="bk">Backup</button></div></div>
+<form id="add" hidden><label for="a-company">Company<input id="a-company" required autocomplete="off"></label><label for="a-title">Role<input id="a-title" required autocomplete="off"></label><label for="a-url">Link (optional)<input id="a-url" type="url" placeholder="https://"></label>
+<label for="a-pay">Yearly pay (optional)<input id="a-pay" placeholder="$120k" autocomplete="off"></label><label for="a-stage">Stage<select id="a-stage"></select></label><button class="btn go">Add application</button></form>
+<div id="bk" hidden><label for="b-text">This is everything you have saved. Copy it somewhere safe, or paste a backup here to restore it.<textarea id="b-text" spellcheck="false"></textarea></label><div class="chips"><button id="b-copy">Copy backup</button><button id="b-load">Restore from text</button></div></div>
+<div class="over" id="over"></div><div id="apps"></div></section>
+<section class="band rec" id="more-roles" aria-labelledby="ah"><div class="head"><h2 id="ah">More big-company roles</h2>
+<div class="tabs" id="tabs"></div></div>
+<div class="tools" id="tools">
+<label for="q">Search<input id="q" type="search" placeholder="Company, title or city"></label>
+<label for="f-track">Role type<select id="f-track"></select></label>
+<label for="f-country">Location<select id="f-country"></select></label>
+<label for="f-age">Posted<select id="f-age"><option value="90">Past 90 days</option><option value="30">Past 30 days</option><option value="7">Past 7 days</option><option value="3">Past 3 days</option></select></label>
+<label for="f-sort">Order<select id="f-sort"><option value="">Biggest names first</option><option value="new">Newest first</option><option value="pay">Highest pay first</option></select></label>
+<label for="f-level">Level<select id="f-level"><option value="">All matches</option><option value="1">Says entry level</option></select></label></div>
+<p id="count" class="soft" style="margin-bottom:10px" aria-live="polite"></p>
+<div id="list"></div><button id="more" style="margin-top:16px" hidden>Show 50 more</button>
+</section>
+<footer class="band"><p class="soft">Only well-known, established employers are listed, chosen from a hand-written list, with at most 12 roles each. Listings come from the public <a href="https://github.com/SimplifyJobs/New-Grad-Positions">SimplifyJobs</a>, <a href="https://github.com/vanshb03/New-Grad-2027">vanshb03</a> new grad lists, plus <a href="https://github.com/speedyapply/2027-SWE-College-Jobs">speedyapply</a>, which also supplies pay. Pay is one typical yearly figure per employer in the US, not the offer for a given posting, and most employers have none. Titles are filtered automatically, so confirm level, degree and sponsorship on the posting.</p></footer>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TR=['Software','AI and ML','Data','Security','Embedded','Quant'],CO=['US','Remote','Canada','UK'],DEG=["Bachelor's","Master's","PhD"],DAY=86400;
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const ST=[['applied','Applied'],['progress','In progress'],['interviewing','Interviewing'],['accepted','Accepted'],['rejected','Rejected'],['ghosted','Ghosted']],SN=Object.fromEntries(ST);
+const tracked=m=>!!m&&m.status in SN;
+let prefs={tracks:['Software','AI and ML'],countries:['US','Remote'],degree:"Bachelor's",visa:false,cities:'',words:'',...ls.get('ng-prefs',{})};
+let marks=ls.get('ng-marks',{}),jobs=[],meta={},tab='open',shown=50,db=null,dbDone=false,last=null,now=Date.now()/1e3;
+const GOAL=20,TOP=14; // daily set: 20 roles, about 14 of them from the biggest names
+let stage='';
+const k$=n=>'$'+Math.round(n/1e3)+'k',toPay=t=>{const s=String(t).replace(/[$,\s]/g,''),m=/^(\d+(?:\.\d+)?)(k?)(?:\/yr)?$/i.exec(s);if(!m)return null;const n=+m[1]*(m[2]||+m[1]<1000?1000:1);return n>=1000&&n<=5e6?Math.round(n):null};
+let dayLog=ls.get('ng-days',{});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const words=s=>s.toLowerCase().split(',').map(w=>w.trim()).filter(Boolean);
+const hit=(text,w)=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])','i').test(text);
+const days=j=>Math.max(0,Math.floor((now-j.posted)/DAY)),ago=j=>{const d=days(j);return d?d===1?'1 day ago':d+' days ago':'Today'};
+const degOK=j=>!(prefs.degree==="Bachelor's"&&!j.degrees.includes("Bachelor's")&&/research scientist|\bph\.?d\b/i.test(j.title))&&(!j.degrees.length||!j.degrees.some(d=>DEG.includes(d))||j.degrees.some(d=>DEG.includes(d)&&DEG.indexOf(d)<=DEG.indexOf(prefs.degree)));
+function score(j){
+  if(!prefs.tracks.includes(j.track)||!degOK(j))return null;
+  if(!j.countries.some(c=>prefs.countries.includes(c))&&!(j.remote&&prefs.countries.join()==='Remote'))return null;
+  if(prefs.visa&&/Not Offer|Citizenship/.test(j.sponsorship))return null;
+  const d=days(j),why=[];let s=j.tier===1?60:25;why.push(j.tier===1?'major name brand':'established company');
+  
+  const w=words(prefs.words).filter(x=>hit(j.company+' '+j.title,x)),c=words(prefs.cities).filter(x=>hit(j.locations.join(' ; '),x));
+  if(w.length){s+=30;why.push('matches '+w[0])}
+  if(c.length){s+=20;why.push('in '+c[0].toUpperCase().slice(0,c[0].length<4?9:1)+(c[0].length<4?'':c[0].slice(1)))}
+  if(j.newgrad){s+=/new.?grad|early career/i.test(j.title)?48:35;why.push(/new.?grad/i.test(j.title)?'new grad role':'entry-level title')}
+  s+=d<=3?25:d<=7?18:d<=14?12:d<=30?6:0;if(d<=7)why.push('posted this week');
+  if(prefs.visa&&/^Offers/.test(j.sponsorship)){s+=20;why.push('offers sponsorship')}
+  return{s,why};
+}
+// Pick roles to top today's set up to 20. Roles dealt on earlier days wait until the unseen ones run out.
+function pick(keep){
+  const t=today(),live=new Map(jobs.map(j=>[j.id,j])),seen={},recent=new Set(),per={};
+  const past=Object.keys(dayLog).filter(d=>d<t).sort();
+  past.forEach((d,i)=>dayLog[d].ids.forEach(id=>{seen[id]=i+1;if(i>=past.length-2&&live.has(id))recent.add(live.get(id).group)}));
+  const out=[...keep],add=id=>{const j=live.get(id)||{group:marks[id]?.job?.company};per[j.group]=(per[j.group]||0)+1};keep.forEach(add);
+  const pool=jobs.filter(j=>!marks[j.id]&&!keep.includes(j.id)).map(j=>({j,m:score(j)})).filter(x=>x.m)
+    .sort((a,b)=>(seen[a.j.id]||0)-(seen[b.j.id]||0)||(b.m.s-(recent.has(b.j.group)?30:0))-(a.m.s-(recent.has(a.j.group)?30:0))||b.j.posted-a.j.posted);
+  const take=(cap,ok)=>{for(const{j}of pool){if(out.length>=GOAL)return;if(!out.includes(j.id)&&(per[j.group]||0)<cap&&ok(j)){out.push(j.id);add(j.id)}}};
+  const tops=()=>out.filter(id=>live.get(id)?.tier===1).length;
+  take(1,j=>!seen[j.id]&&j.tier===1&&tops()<TOP);take(2,j=>!seen[j.id]&&j.tier===1&&tops()<TOP);take(1,j=>!seen[j.id]);take(2,j=>!seen[j.id]);take(2,()=>true);
+  return out;
+}
+function saveDay(ids){const t=today();dayLog[t]={ids,at:Date.now()};ls.set('ng-days',Object.fromEntries(Object.entries(dayLog).sort().slice(-60)));push('days/'+t,dayLog[t])}
+function ensureDay(fresh){
+  if(!jobs.length||!dbDone)return;
+  const live=new Set(jobs.map(j=>j.id)),old=dayLog[today()]?.ids||[];
+  const keep=old.filter(id=>marks[id]?marks[id].status!=='hidden':live.has(id)&&!fresh),ids=pick(keep);
+  if(ids.join()!==old.join())saveDay(ids);
+}
+const jobOf=id=>jobs.find(j=>j.id===id)||(marks[id]?.job?{...marks[id].job,id,gone:1}:null);
+function row(j,why){
+  const m=marks[j.id]?.status,l=j.locations||[],b=(s,t)=>`<button data-id="${esc(j.id)}" data-s="${s}" aria-pressed="${m===s}">${t}</button>`;
+  const href=/^https:\/\//.test(j.url)?j.url:'#',t=`${esc(j.title)} at ${esc(j.company)}`;
+  const extra=j.sponsorship&&j.sponsorship!=='Other'?' · '+esc(j.sponsorship):'',deg=j.degrees?.length&&!j.degrees.includes("Bachelor's")&&j.degrees.some(d=>DEG.includes(d))?' · '+esc(j.degrees.join(' or ')):'';
+  return `<article class="row${why&&tracked(marks[j.id])?' done':''}"><div><h3><a href="${esc(href)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3><p><b>${esc(j.company)}</b> <span class="soft">· ${esc(j.track)}${j.pay?' · about '+k$(j.pay):''}${deg}${extra}</span></p>${why?`<p class="why">${esc(why[0].toUpperCase()+why.slice(1))}</p>`:''}</div>
+<p class="soft">${esc(l.slice(0,2).join('; ')||'Location not listed')}${l.length>2?` and ${l.length-2} more`:''}<br>${ago(j)}</p>
+<div class="acts"><a class="btn${why?' go':''}" href="${esc(href)}" target="_blank" rel="noopener" aria-label="Open ${t}">Open</a>${b('saved',m==='saved'?'Saved':'Save')}${tracked(marks[j.id])&&m!=='applied'?`<a class="btn" href="#tracker">${SN[m]}</a>`:b('applied','Applied')}${b('hidden',m==='hidden'?'Hidden':'Hide')}</div></article>`;
+}
+function draw(){
+  const ids=dayLog[today()]?.ids||[],r=ids.map(jobOf).filter(Boolean),done=ids.filter(id=>tracked(marks[id])).length,wait=jobs.length&&!dbDone&&!r.length;
+  $('rec').innerHTML=r.map(j=>row(j,(j.gone?null:score(j))?.why.join(', ')||'picked for today')).join('')||(jobs.length&&!wait?'<p class="empty">No role fits these settings right now. Add a role type or location in Match settings.</p>':'');
+  $('recnote').textContent=wait?"Picking today's roles…":r.length?'A new set every day, at most two per company. Hide one to swap in another.':'';
+  $('stalk').innerHTML=Array.from({length:GOAL},(_,i)=>`<i${i<done?' class="on"':''}></i>`).join('');
+  $('prog').textContent=r.length?done>=r.length?`All ${done} applied. That's today done.`:`${done} of ${r.length} applied today`:'';
+  $('figs').innerHTML=jobs.length?[[jobs.length,'open roles'],[new Set(jobs.map(j=>j.group)).size,'big employers'],[Object.values(marks).filter(tracked).length,'applied in all']].map(([n,t])=>`<div><b>${n.toLocaleString()}</b>${t}</div>`).join(''):'';
+  track();list();
+}
+const payOf=(id,m)=>m.pay??jobs.find(j=>j.id===id)?.pay??m.job?.pay??null;
+let stale=false;
+function track(){
+  const f=document.activeElement;if(f&&$('apps').contains(f)&&f.tagName==='INPUT'&&f.value!==f.defaultValue){stale=true;return}
+  stale=false;const focus=f&&$('apps').contains(f)?f.id:'';
+  const all=Object.entries(marks).filter(([,m])=>tracked(m)),n=s=>all.filter(([,m])=>m.status===s).length;
+  if(stage&&!n(stage))stage='';
+  const most=Math.max(1,...ST.map(([s])=>n(s))),open=all.filter(([,m])=>!['rejected','ghosted'].includes(m.status));
+  const paid=open.map(([id,m])=>({c:m.job.company,p:payOf(id,m),own:m.pay!=null})).filter(x=>x.p).sort((a,b)=>b.p-a.p),mid=paid.length?paid.length%2?paid[(paid.length-1)/2].p:(paid[paid.length/2-1].p+paid[paid.length/2].p)/2:0;
+  $('tnote').textContent=all.length?'Update the stage as things move. Pick a stage in the chart to filter.':'Mark a role as Applied and it lands here, or add one you found elsewhere.';
+  $('over').innerHTML=`<div><h3>By stage</h3>${ST.map(([s,t])=>`<button class="bar${/rej|gho/.test(s)?' off':s==='accepted'?' win':''}" data-stage="${s}" aria-pressed="${stage===s}"><span>${t}</span><u><i style="width:${n(s)/most*100}%"></i></u><b>${n(s)}</b></button>`).join('')}</div>
+<div><h3>Pay still in play</h3>${paid.length?`<div class="pay figs"><div><b>${k$(paid[0].p)}</b>highest</div><div><b>${k$(mid)}</b>median</div><div><b>${paid.length} of ${open.length}</b>with pay known</div></div>${paid.slice(0,6).map(x=>`<div class="bar"><span>${esc(x.c)}</span><u><i style="width:${x.p/paid[0].p*100}%"></i></u><b>${k$(x.p)}</b></div>`).join('')}`:`<p class="soft">Highest and median yearly pay for open applications show here. Pay fills in by itself where the employer's typical figure is known, and you can type your own.</p>`}</div>`;
+  const rows=all.filter(([,m])=>!stage||m.status===stage).sort((a,b)=>(b[1].applied||b[1].at)-(a[1].applied||a[1].at));
+  const day=t=>new Date(t).toLocaleDateString([],{month:'short',day:'numeric'});
+  $('apps').innerHTML=rows.map(([id,m])=>{const j=m.job,e=esc(id),p=payOf(id,m),quiet=Math.floor((Date.now()-m.at)/864e5),live=/applied|progress|interviewing/.test(m.status),name=esc(j.title+' at '+j.company);
+    return `<article class="app" data-id="${e}"><div><h3>${/^https:\/\//.test(j.url||'')?`<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>`:esc(j.title)}</h3><p><b>${esc(j.company)}</b> <span class="soft">· applied ${day(m.applied||m.at)}${live&&quiet>=21?` · no update in ${quiet} days`:''}</span></p></div>
+<label for="s-${e}">Stage<select id="s-${e}" data-f="status" aria-label="Stage for ${name}">${ST.map(([s,t])=>`<option value="${s}"${m.status===s?' selected':''}>${t}</option>`).join('')}</select></label>
+<label for="p-${e}">${m.pay==null&&p?'Typical pay':'Yearly pay'}<input id="p-${e}" data-f="pay" aria-label="Yearly pay for ${name}" value="${p?k$(p):''}" placeholder="Add pay" autocomplete="off"></label>
+<label for="n-${e}">Notes<input id="n-${e}" data-f="note" aria-label="Notes for ${name}" value="${esc(m.note||'')}" placeholder="Recruiter, next date" autocomplete="off"></label>
+<button data-del="${e}" aria-label="Remove ${name}">Remove</button></article>`}).join('')||(all.length?'':'<p class="empty">No applications yet.</p>');
+  if(focus)$(focus)?.focus();
+}
+function list(){
+  const n=s=>Object.values(marks).filter(m=>m.status===s).length;
+  $('tabs').innerHTML=[['open','Not reviewed'],['saved',`Saved ${n('saved')}`],['hidden',`Hidden ${n('hidden')}`]].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${t}</button>`).join('');
+  $('tools').hidden=tab!=='open';
+  let a;const inDay=new Set(dayLog[today()]?.ids||[]);
+  if(tab==='open'){
+    const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),t=$('f-track').value,c=$('f-country').value,d=+$('f-age').value;
+    a=jobs.filter(j=>!marks[j.id]&&!inDay.has(j.id)&&(!t||j.track===t)&&(!c||j.countries.includes(c)||c==='Remote'&&j.remote)&&days(j)<=d&&(!$('f-level').value||j.newgrad)&&q.every(w=>(j.company+' '+j.title+' '+j.locations.join(' ')).toLowerCase().includes(w)));
+    if($('f-sort').value==='pay')a.sort((x,y)=>(y.pay||0)-(x.pay||0)||y.posted-x.posted);else if($('f-sort').value!=='new')a.sort((x,y)=>x.tier-y.tier||y.newgrad-x.newgrad||y.posted-x.posted);
+  }else{
+    const live=new Map(jobs.map(j=>[j.id,j]));
+    a=Object.entries(marks).filter(([,m])=>m.status===tab).sort((x,y)=>y[1].at-x[1].at).map(([id,m])=>live.get(id)||{...m.job,id,gone:1});
+  }
+  const gone=a.filter(j=>j.gone).length;
+  $('count').textContent=jobs.length?`${a.length.toLocaleString()} ${a.length===1?'role':'roles'}${tab==='open'?", not counting today's set":gone?`, ${gone} no longer listed`:''}`:'';
+  $('list').innerHTML=a.slice(0,shown).map(j=>row(j)).join('')||(jobs.length?`<p class="empty">${tab==='open'?'Nothing matches. Clear the search or widen a filter.':`Nothing ${tab} yet. Use the buttons beside any role.`}</p>`:'');
+  $('more').hidden=a.length<=shown;
+}
+// Saved state: the page database when available (follows you across devices), this browser otherwise.
+let queue=Promise.resolve();
+const push=(path,data)=>{if(db)queue=queue.then(()=>data?db.doc(path).set(data):db.doc(path).delete()).catch(()=>say('That change is saved on this device only.'))};
+function mark(id,m){if(m)marks[id]=m;else delete marks[id];ls.set('ng-marks',marks);push('marks/'+id,m);ensureDay();draw()}
+function savePrefs(){ls.set('ng-prefs',prefs);push('prefs/me',prefs);ensureDay(true);draw()}
+let timer;function say(t,undo){const e=$('toast');e.firstChild.textContent=t;e.lastChild.hidden=!undo;last=undo;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,6000)}
+$('toast').lastChild.onclick=()=>{last?.();$('toast').hidden=true};
+function chips(){
+  const set=(id,all,on)=>$(id).innerHTML=all.map(([v,t])=>`<button data-v="${esc(v)}" aria-pressed="${on(v)}">${esc(t)}</button>`).join('');
+  set('p-tracks',TR.map(t=>[t,t]),v=>prefs.tracks.includes(v));set('p-countries',CO.map(t=>[t,t]),v=>prefs.countries.includes(v));
+  set('p-degree',DEG.map(t=>[t,t]),v=>prefs.degree===v);set('p-visa',[['no','No sponsorship needed'],['yes','Need sponsorship']],v=>(v==='yes')===prefs.visa);
+  for(const k of['cities','words'])if(document.activeElement!==$('p-'+k))$('p-'+k).value=prefs[k];
+}
+$('prefs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentNode.id.slice(2),v=b.dataset.v;
+  if(k==='degree')prefs.degree=v;else if(k==='visa')prefs.visa=v==='yes';else prefs[k]=prefs[k].includes(v)?prefs[k].filter(x=>x!==v):[...prefs[k],v];
+  chips();[...$('p-'+k).children].find(x=>x.dataset.v===v)?.focus();savePrefs()});
+for(const k of['cities','words'])$('p-'+k).addEventListener('change',e=>{prefs[k]=e.target.value;savePrefs()});
+$('toggle').onclick=()=>{const p=$('prefs');p.hidden=!p.hidden;$('toggle').setAttribute('aria-expanded',!p.hidden)};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const{id,s}=b.dataset,old=marks[id],set=dayLog[today()]?.ids,back=m=>{if(set)saveDay(set);mark(id,m)},j=jobs.find(x=>x.id===id)||{...old?.job,id};
+  if(old?.status===s){mark(id,null);say('Moved back to not reviewed',()=>back(old))}
+  else{const{company,title,url,locations=[],track='',posted=0,pay=null}=j;mark(id,{...old,status:s,at:Date.now(),...(s==='applied'?{applied:Date.now()}:{}),job:{company,title,url,locations,track,posted,pay}});say(`${company}: ${s}${s==='hidden'&&set?.includes(id)&&dayLog[today()].ids.length>=set.length?', swapped in another role':''}`,()=>back(old||null))}});
+const edit=(id,ch)=>{const m={...marks[id],...ch};if(ch.pay===null)delete m.pay;mark(id,m)};
+$('apps').addEventListener('change',e=>{const id=e.target.closest('.app')?.dataset.id,f=e.target.dataset.f,v=e.target.value,old=marks[id];if(!old)return;
+  if(f==='status'){edit(id,{status:v,at:Date.now()});say(`${old.job.company}: ${SN[v].toLowerCase()}`,()=>mark(id,old))}
+  else if(f==='note'){e.target.defaultValue=v;if(v!==old.note)edit(id,{note:v})}
+  else{const p=v.trim()?toPay(v):null;if(v.trim()&&!p){e.target.value=e.target.defaultValue;say('Enter yearly pay like $120k or 120000')}else{e.target.defaultValue=v;edit(id,{pay:p})}}});
+let nt;$('apps').addEventListener('input',e=>{if(e.target.dataset.f!=='note')return;const id=e.target.closest('.app').dataset.id,v=e.target.value;clearTimeout(nt);nt=setTimeout(()=>{if(marks[id]&&marks[id].note!==v)edit(id,{note:v})},900)});
+$('apps').addEventListener('focusout',()=>setTimeout(()=>stale&&track()));
+$('apps').addEventListener('click',e=>{const id=e.target.closest('[data-del]')?.dataset.del,old=marks[id];if(old){mark(id,null);say(`${old.job.company} removed`,()=>mark(id,old))}});
+$('over').onclick=e=>{const b=e.target.closest('[data-stage]');if(b){const s=b.dataset.stage;stage=stage===s?'':s;track();$('over').querySelector(`[data-stage=${s}]`).focus()}};
+const flip=(b,p)=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)};
+$('a-stage').innerHTML=ST.map(([s,t])=>`<option value="${s}">${t}</option>`).join('');
+const A=['company','title','url','pay','stage'],draft=ls.get('ng-draft',null);if(draft){for(const k of A)if(draft[k])$('a-'+k).value=draft[k];flip($('addb'),$('add'))}
+$('addb').onclick=()=>{flip($('addb'),$('add'));if(!$('add').hidden)$('a-company').focus()};
+$('add').addEventListener('input',()=>ls.set('ng-draft',Object.fromEntries(A.map(k=>[k,$('a-'+k).value]))));
+$('add').onsubmit=e=>{e.preventDefault();const v=k=>$('a-'+k).value.trim(),p=v('pay')?toPay(v('pay')):null;if(v('pay')&&!p)return say('Enter yearly pay like $120k or 120000');
+  const t=Date.now(),m={status:v('stage'),at:t,applied:t,job:{company:v('company'),title:v('title'),url:v('url'),locations:[],track:'',posted:0,pay:null}};if(p)m.pay=p;
+  $('add').reset();ls.set('ng-draft',null);flip($('addb'),$('add'));stage='';mark('m'+t,m);say(`${m.job.company} added`,()=>mark('m'+t,null))};
+$('bkb').onclick=()=>{flip($('bkb'),$('bk'));$('b-text').value=JSON.stringify({marks,prefs,days:dayLog})};
+$('b-copy').onclick=async()=>{const t=JSON.stringify({marks,prefs,days:dayLog});$('b-text').value=t;try{await navigator.clipboard.writeText(t);say('Backup copied')}catch{$('b-text').select();say('Press Ctrl or Cmd and C to copy')}};
+$('b-load').onclick=()=>{let d;try{d=JSON.parse($('b-text').value)}catch{}
+  const good=d&&typeof d.marks==='object'&&d.marks&&Object.entries(d.marks).every(([id,m])=>/^[\w-]{1,80}$/.test(id)&&m&&typeof m.status==='string'&&typeof m.job?.company==='string'&&typeof m.job.title==='string');
+  if(!good)return say('That text is not a complete backup');
+  // Merge: entries in the backup win, anything else saved here stays.
+  for(const[id,m]of Object.entries(d.marks)){marks[id]=m;push('marks/'+id,m)}ls.set('ng-marks',marks);
+  if(d.prefs&&Array.isArray(d.prefs.tracks)&&Array.isArray(d.prefs.countries)){prefs={...prefs,...d.prefs};ls.set('ng-prefs',prefs);push('prefs/me',prefs);chips()}
+  ensureDay();draw();say(`Restored ${Object.keys(d.marks).length} roles`)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.tab;shown=50;list();$('tabs').querySelector('[aria-pressed=true]').focus()}};
+$('more').onclick=()=>{shown+=50;list()};
+$('f-track').innerHTML='<option value="">All types</option>'+TR.map(t=>`<option>${t}</option>`).join('');
+$('f-country').innerHTML='<option value="">Anywhere</option>'+CO.map(t=>`<option>${t}</option>`).join('');
+const F=['q','f-track','f-country','f-age','f-sort','f-level'],f0=ls.get('ng-filters',{});
+for(const i of F){if(f0[i]!=null)$(i).value=f0[i];$(i).addEventListener('input',()=>{shown=50;ls.set('ng-filters',Object.fromEntries(F.map(k=>[k,$(k).value])));list()})}
+chips();
+(async()=>{try{
+  const r=await fetch('jobs.json');if(!r.ok)throw 0;[meta,...jobs]=await r.json();
+  const h=(now-meta.pulled)/3600,when=new Date(meta.pulled*1e3).toLocaleString([],{weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  $('fresh').textContent=h>36?`Last pulled ${when}. The daily pull has missed a run.`:`Pulled ${when}. Refreshes once a day.`;$('fresh').className=h>36?'warn':'soft';ensureDay();draw();
+}catch{$('fresh').textContent='The listings did not load. Reload the page to try again.';$('fresh').className='warn'}})();
+const settle=()=>{if(!dbDone){dbDone=true;ensureDay();draw()}};
+setTimeout(settle,dayLog[today()]?0:6000); // no saved set yet: give the database a moment before dealing one
+(async()=>{try{
+  db=await window.claude?.use?.('db')||null;if(!db)return settle();
+  const[p,m,d]=await Promise.all([db.doc('prefs/me').get(),db.collection('marks').get(),db.collection('days').get()]);
+  if(p.exists)prefs={...prefs,...p.data()};
+  if(m.docs.length)marks=Object.fromEntries(m.docs.map(x=>[x.id,x.data()]));
+  const mine=dayLog[today()];for(const x of d.docs)dayLog[x.id]=x.data();
+  if(mine&&dayLog[today()]===mine)push('days/'+today(),mine);
+  ls.set('ng-prefs',prefs);ls.set('ng-marks',marks);ls.set('ng-days',dayLog);chips();dbDone=true;ensureDay();draw();
+  db.collection('marks').onSnapshot(s=>{if(s.metadata?.fromCache)return;marks=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));ls.set('ng-marks',marks);draw()},()=>{});
+}catch{settle()}})();
+let dayShown=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==dayShown){dayShown=today();now=Date.now()/1e3;ensureDay();draw()}});
+// Bamboo grove: three depths of jointed stalks, paler with distance, thinning out toward the title.
+function grove(){
+  const g=$('grove'),W=g.clientWidth,H=g.clientHeight,small=W<620;let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+  const leaf=(x,y,l,a,c)=>`<path d="M0 0Q${l*.45} ${-l*.17} ${l} 0Q${l*.45} ${l*.13} 0 0" transform="translate(${x} ${y}) rotate(${a})" fill="${c}"/>`;
+  let o=`<circle cx="${W*(small?.76:.7)}" cy="${small?70:H*.34}" r="${small?44:H*.2}" fill="var(--sun)" opacity="${small?.8:.9}"/>`;
+  const start=small?0:Math.min(W*.63,Math.max(W*.62,640));
+  [['var(--far)',9,.0,small?9:17],['var(--mid)',14,.04,small?5:9],['var(--near)',22,.1,small?3:6]].forEach(([c,w,off,n],k)=>{
+    const x0=start+(W-start)*off,floor=small?150:H;
+    for(let i=0;i<n;i++){
+      const x=x0+(W-x0)*(i+.2+R()*.6)/n,ww=(small?.62:1)*w*(.8+R()*.4),lean=(R()-.5)*5,seg=(small?34:46)+k*12+R()*12;
+      o+=`<g transform="rotate(${lean} ${x} ${floor})">`;
+      for(let y=floor+20,q=0;y>-30;y-=seg,q++){
+        o+=`<rect x="${x-ww/2}" y="${y-seg+1.5}" width="${ww}" height="${seg-3}" rx="${ww*.16}" fill="${c}"/>`;
+        if(k===2)o+=`<rect x="${x-ww*.3}" y="${y-seg+5}" width="${ww*.16}" height="${seg-10}" rx="2" fill="#fff" opacity=".28"/>`;
+        if(k)o+=`<rect x="${x-ww*.58}" y="${y-seg-1.5}" width="${ww*1.16}" height="3" rx="1.5" fill="${k===2?'var(--node)':c}"/>`;
+        if(k&&R()<.42){const d=R()<.5?-1:1,b=d>0?0:180,L=(small?22:34)+k*8;for(const t of[-26,4,32])o+=leaf(x+d*ww/2,y-seg,L*(.75+R()*.4),b+t*d,k===2?'var(--leaf)':c)}
+      }
+      o+='</g>';
+    }
+  });
+  g.innerHTML=o+(small?`<rect y="110" width="${W}" height="46" fill="url(#m)"/><rect y="150" width="${W}" height="${H}" fill="var(--mist)"/><defs><linearGradient id="m" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--mist)" stop-opacity="0"/><stop offset="1" stop-color="var(--mist)"/></linearGradient></defs>`:'');
+}
+const ro=new ResizeObserver(grove);ro.observe($('grove'));
+}
+</script></body></html>
